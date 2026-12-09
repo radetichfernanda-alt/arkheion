@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ARKHEÎON · v12</title>
+<title>Fernanda Radetich</title>
+<meta name="description" content="Fernanda Radetich. ARKHEÎON: archivo de proyectos y obra.">
+<link rel="canonical" href="https://fernandaradetich.com/">
+<meta property="og:type" content="website"><meta property="og:title" content="Fernanda Radetich"><meta property="og:description" content="Fernanda Radetich. ARKHEÎON: archivo de proyectos y obra."><meta property="og:url" content="https://fernandaradetich.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Fernanda Radetich","url":"https://fernandaradetich.com/"}</script>
 <style>
 :root{--bg:#ffffff;--ink:#111}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;line-height:1.15}
@@ -33,7 +37,7 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:none}
 </style></head><body>
 <div id="home" class="intro"><h1>ARKHEÎON</h1><ul id="homelist"></ul></div>
 <div id="app"><nav id="menu"></nav><main id="main"></main></div>
-<script src="proyectos.js?v=12"></script><script src="i18n.js?v=12"></script><script src="subs.js?v=12"></script>
+<script src="proyectos.js?v=13"></script><script src="i18n.js?v=13"></script><script src="subs.js?v=13"></script>
 <script>
 const P=window.PROYECTOS,F=window.PIE;
 let LANG='es';try{LANG=localStorage.getItem('lang')==='en'?'en':'es'}catch(e){}
@@ -83,7 +87,7 @@ function pagina(id){
 }
 function ruta(){
   const id=(location.hash.replace(/^#\/?/,'')||'');
-  if(!id){const hm=document.getElementById('home');hm.style.display='block';hm.classList.add('intro');setTimeout(()=>hm.classList.remove("intro"),1000);document.getElementById('app').style.display='none';document.title='ARKHEÎON · v12';return}
+  if(!id){const hm=document.getElementById('home');hm.style.display='block';hm.classList.add('intro');setTimeout(()=>hm.classList.remove("intro"),1000);document.getElementById('app').style.display='none';document.title='Fernanda Radetich';return}
   document.getElementById('home').style.display='none';document.getElementById('app').style.display='block';
   menu(id);document.getElementById('main').innerHTML=pagina(id);subs(id);window.scrollTo(0,0);
 }
