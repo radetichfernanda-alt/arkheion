@@ -1,7 +1,7 @@
 // Textos en inglés. Los títulos de los proyectos y los nombres no cambian.
 // {n} se reemplaza por la cantidad de obras del proyecto.
 window.EN = {
-  "handoceno": { texto: "Systematic compilation of {n} images of album and single covers organized around the presence of the hand.",
+  "handoceno": { texto: "Systematic compilation of images of album and single covers organized around the presence of the hand.",
                  principalPie: "Room II, Carlos Gradin Museum of Archaeology, Santa Cruz (2028)" },
   "live-1": { texto: "Selection from part of an archive of screen recordings of Instagram Lives from cultural spaces and cultural agents from different parts of the world, created during the pandemic." },
   "live-4": { texto: "Selection from part of an archive of screen recordings of Instagram Lives from cultural spaces and cultural agents from different parts of the world, created during the pandemic." },

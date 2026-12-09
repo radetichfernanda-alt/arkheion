@@ -77,10 +77,10 @@ function pagina(id){
   if(p.audio) h+=`<div class="audio"><audio controls preload="metadata" src="${p.audio}"${p.loop?' loop':''}></audio></div>`;
   if(p.principal) h+=`<div class="principal"><img src="${p.principal.src}" alt=""><div class="cap">${esc(tr(p.id,'principalPie',p.principal.pie))}</div></div>`;
   if(p.fotos) h+=p.fotos.map(o=>`<div class="principal"><img src="${o.src}" alt=""><div class="cap">${esc(o.pie)}</div></div>`).join('');
-  if(p.retratos) h+=`<div class="retratos">${p.retratos.map(r=>`<div class="ret"><video src="${r.video}" poster="${r.poster}" playsinline preload="none"></video></div>`).join('')}</div>`;else if(p.id.startsWith('live-')) h+=`<div class="video">${p.video?`<video src="${p.video}" playsinline preload="auto"${p.loop===false?'':' loop'}></video>`:p.youtube?`<iframe src="https://www.youtube.com/embed/${p.youtube}" allowfullscreen></iframe>`:'video de YouTube (se carga con el código del video)'}</div>${p.pie?`<div class="cap">${esc(p.pie)}</div>`:''}`;
+  if(p.retratos) h+=`<div class="retratos">${p.retratos.map(r=>`<div class="ret"><video src="${r.video}" poster="${r.poster}" playsinline loop preload="none"></video></div>`).join('')}</div>`;else if(p.id.startsWith('live-')) h+=`<div class="video">${p.video?`<video src="${p.video}" playsinline preload="auto"${p.loop===false?'':' loop'}></video>`:p.youtube?`<iframe src="https://www.youtube.com/embed/${p.youtube}" allowfullscreen></iframe>`:'video de YouTube (se carga con el código del video)'}</div>${p.pie?`<div class="cap">${esc(p.pie)}</div>`:''}`;
   if(p.duplas) h+='<div class="duplas">'+p.duplas.map(d=>`<div class="dupla"><img loading="lazy" class="f" src="${d.ficha}" alt=""><img loading="lazy" class="m" src="${d.mapa}" alt=""></div>`).join('')+'</div>';
   if(p.obras) h+=`<div class="grid${p.principal?' c':''}" style="--w:${p.ancho||260}px;--rg:${p.aire||28}px">`+p.obras.map((o,i)=>`${o.seccion?`<div class="sec${i?' linea':''}">${esc(sec(o.seccion))}</div>`:''}<figure class="${o.una?'una':''}"><img loading="lazy" src="${o.src}" alt="">${o.pie?`<figcaption>${esc(o.pie)}</figcaption>`:''}</figure>`).join('')+'</div>';
-  if(p.fichasHtml) h+='<div class="fichas">'+p.fichasHtml.slice().sort((a,b)=>(+(a.src.match(/ficha-(\d+)/)||[0,0])[1])-(+(b.src.match(/ficha-(\d+)/)||[0,0])[1])).map(f=>`<div class="fw" style="height:${Math.round((f.alto||774)*1.125)}px"><iframe class="fh" loading="lazy" src="${f.src}" title="${esc(f.pie)}"></iframe></div>`).join('')+'</div>';
+  if(p.fichasHtml) h+='<div class="fichas">'+p.fichasHtml.slice().sort((a,b)=>(+(a.src.match(/ficha-(\d+)/)||[0,0])[1])-(+(b.src.match(/ficha-(\d+)/)||[0,0])[1])).map(f=>`<div class="fw" style="height:${Math.round((f.alto||774)*1.125)}px"><iframe class="fh" data-src="${f.src}" title="${esc(f.pie)}"></iframe></div>`).join('')+'</div>';
   if(p.lista) h+='<div class="lista">'+p.lista.map(l=>`<a href="${l.pdf}" target="_blank" rel="noopener">${esc(l.titulo)} — ${esc(l.pie)}</a>`).join('')+'</div>';
   if(p.nombres) h+=`<div class="top${p.fichasHtml?" cur":""}${p.id.startsWith('live-')?" live"+(p.retratos?"4":""):""}"><div><p class="nom" style="margin:48px 0 0">${esc(p.nombres.join(' - '))}</p></div></div>`;
   return (p.principal||p.id.startsWith('live-'))?`<div class="col" style="--pw:${p.pw||(p.principal?760:876)}px">${h}</div>`:h;
@@ -89,7 +89,12 @@ function ruta(){
   const id=(location.hash.replace(/^#\/?/,'')||'');
   if(!id){const hm=document.getElementById('home');hm.style.display='block';hm.classList.add('intro');setTimeout(()=>hm.classList.remove("intro"),1000);document.getElementById('app').style.display='none';document.title='Fernanda Radetich';return}
   document.getElementById('home').style.display='none';document.getElementById('app').style.display='block';
-  menu(id);document.getElementById('main').innerHTML=pagina(id);subs(id);window.scrollTo(0,0);
+  menu(id);document.getElementById('main').innerHTML=pagina(id);subs(id);fitFichas();loadFichas();window.scrollTo(0,0);
 }
+function fitFichas(){document.querySelectorAll('.fw').forEach(w=>{if(!w.dataset.h)w.dataset.h=parseFloat(w.style.height);const k=Math.min(1,w.clientWidth/675);const f=w.firstElementChild;if(f){f.style.transform='translate('+(-168.75*k)+'px,'+(-54*k)+'px) scale('+(1.125*k)+')'}w.style.height=(w.dataset.h*k)+'px'})}
+addEventListener('resize',fitFichas);
+let FQ=[],FB=false;
+function nextFicha(){if(FB)return;const i=FQ.shift();if(!i)return;if(!i.isConnected||i.getAttribute('src')){nextFicha();return}FB=true;let d=false;const done=()=>{if(d)return;d=true;FB=false;setTimeout(nextFicha,60)};i.addEventListener('load',done,{once:true});i.addEventListener('error',done,{once:true});setTimeout(done,7000);i.src=i.dataset.src}
+function loadFichas(){const ifs=[...document.querySelectorAll('iframe.fh')];if(!ifs.length)return;FQ=ifs.slice();const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!e.target.getAttribute('src')){FQ=FQ.filter(x=>x!==e.target);FQ.unshift(e.target)}})},{rootMargin:'400px'});ifs.forEach(i=>io.observe(i));nextFicha()}
 addEventListener('hashchange',ruta);ruta();
 </script></body></html>

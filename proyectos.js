@@ -1,7 +1,7 @@
 // Para sumar un proyecto: agregá un bloque al final de la lista y copiá sus imágenes a la carpeta img/.
 window.PROYECTOS = [
  { id:"handoceno", titulo:"Handoceno", aire:48, pw:817,
-   texto:"Recopilación sistemática de {n} imágenes de portadas de discos y sencillos articuladas en torno a la presencia de la mano.",
+   texto:"Recopilación sistemática de imágenes de portadas de discos y sencillos articuladas en torno a la presencia de la mano.",
    principal:{ src:"img/handoceno-pared.jpg", pie:"Sala II, Museo de Arqueología Carlos Gradin, Santa Cruz (2028)" },
    obras:[
     {"src": "img/handoceno/175.jpg", "pie": "Mary Lou Williams\nMary Lou Williams\n1964"},
