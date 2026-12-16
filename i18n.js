@@ -10,4 +10,5 @@ window.EN = {
   "yungay-editado": { texto: "Collaborative art residency, Red Cultura. Colectivo Rosa Ladrillo: Marie Carlsson - Cecilia Coddou - Valentina Vera - Fernanda Radetich. Yungay" }
 };
 window.EN_SEC = { "Libro de asistencia": "Attendance book", "Museo. ¿Cuál es tu objeto preciado?": "Museum. What is your most treasured object?" };
+window.EN_PAIS = { "Estados Unidos":"United States","Reino Unido":"United Kingdom","Alemania":"Germany","Italia":"Italy","Francia":"France","Canadá":"Canada","Australia":"Australia","Argentina":"Argentina","Pakistán":"Pakistan","Rusia":"Russia","Noruega":"Norway","Jamaica":"Jamaica","Corea del Sur":"South Korea","Venezuela":"Venezuela","Japón":"Japan","Brasil":"Brazil","México":"Mexico","Chile":"Chile","España":"Spain","Bélgica":"Belgium","Islandia":"Iceland","Suecia":"Sweden","Uruguay":"Uruguay","Países Bajos":"Netherlands","Nueva Zelanda":"New Zealand","Suiza":"Switzerland","Israel":"Israel" };
 Object.values(window.EN).forEach(e=>{});

@@ -41,6 +41,7 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:none}
 <script>
 const P=window.PROYECTOS,F=window.PIE;
 let LANG='es';try{LANG=localStorage.getItem('lang')==='en'?'en':'es'}catch(e){}
+const pieTr=s=>{if(LANG!=='en'||!window.EN_PAIS)return s;const a=s.split('\n');const c=window.EN_PAIS[a[a.length-1]];if(a.length>3&&c)a[a.length-1]=c;return a.join('\n')};
 const tr=(id,k,v)=>{const e=LANG==='en'&&window.EN[id]&&window.EN[id][k];return e?e.replace('{n}',(P.find(x=>x.id===id)||{}).obras?P.find(x=>x.id===id).obras.length:''):v};
 const sec=s=>LANG==='en'&&window.EN_SEC[s]?window.EN_SEC[s]:s;
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -80,7 +81,7 @@ function pagina(id){
   if(p.fotos) h+=p.fotos.map(o=>`<div class="principal"><img src="${o.src}" alt=""><div class="cap">${esc(o.pie)}</div></div>`).join('');
   if(p.retratos) h+=`<div class="retratos">${p.retratos.map(r=>`<div class="ret"><video src="${r.video}" poster="${r.poster}" playsinline loop preload="none"></video></div>`).join('')}</div>`;else if(p.id.startsWith('live-')) h+=`<div class="video">${p.video?`<video src="${p.video}" playsinline preload="auto"${p.loop===false?'':' loop'}></video>`:p.youtube?`<iframe src="https://www.youtube.com/embed/${p.youtube}" allowfullscreen></iframe>`:'video de YouTube (se carga con el código del video)'}</div>${p.pie?`<div class="cap">${esc(p.pie)}</div>`:''}`;
   if(p.duplas) h+='<div class="duplas">'+p.duplas.map(d=>`<div class="dupla"><img loading="lazy" class="f" src="${d.ficha}" alt=""><img loading="lazy" class="m" src="${d.mapa}" alt=""></div>`).join('')+'</div>';
-  if(p.obras) h+=`<div class="grid${p.principal?' c':''}" style="--w:${p.ancho||260}px;--rg:${p.aire||28}px">`+p.obras.map((o,i)=>`${o.seccion?`<div class="sec${i?' linea':''}">${esc(sec(o.seccion))}</div>`:''}<figure class="${o.una?'una':''}"><img loading="lazy" src="${o.src}" alt="">${o.pie?`<figcaption>${esc(o.pie)}</figcaption>`:''}</figure>`).join('')+'</div>';
+  if(p.obras) h+=`<div class="grid${p.principal?' c':''}" style="--w:${p.ancho||260}px;--rg:${p.aire||28}px">`+p.obras.map((o,i)=>`${o.seccion?`<div class="sec${i?' linea':''}">${esc(sec(o.seccion))}</div>`:''}<figure class="${o.una?'una':''}"><img loading="lazy" src="${o.src}" alt="">${o.pie?`<figcaption>${esc(pieTr(o.pie))}</figcaption>`:''}</figure>`).join('')+'</div>';
   if(p.fichasHtml) h+='<div class="fichas">'+p.fichasHtml.slice().sort((a,b)=>(+(a.src.match(/ficha-(\d+)/)||[0,0])[1])-(+(b.src.match(/ficha-(\d+)/)||[0,0])[1])).map(f=>`<div class="fw" style="height:${Math.round((f.alto||774)*1.125)}px"><iframe class="fh" data-src="${f.src}" title="${esc(f.pie)}"></iframe></div>`).join('')+'</div>';
   if(p.lista) h+='<div class="lista">'+p.lista.map(l=>`<a href="${l.pdf}" target="_blank" rel="noopener">${esc(l.titulo)} — ${esc(l.pie)}</a>`).join('')+'</div>';
   if(p.nombres) h+=`<div class="top${p.fichasHtml?" cur":""}${p.id.startsWith('live-')?" live"+(p.retratos?"4":""):""}"><div><p class="nom" style="margin:48px 0 0">${esc(p.nombres.join(' - '))}</p></div></div>`;
