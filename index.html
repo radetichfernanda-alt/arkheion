@@ -55,7 +55,7 @@ const langLi=()=>`<li><a href="#" class="lang">${LANG==='en'?'Español':'English
 const grupo=(f,i)=>item(f).replace('<li>',i===0?'<li style="margin-top:17.5px">':'<li>');
 function homeList(){document.getElementById('homelist').innerHTML=P.map(item).join('')+F.map(grupo).join('')+langLi();}
 homeList();
-document.addEventListener('click',e=>{const a=e.target.closest('a.lang');if(!a)return;e.preventDefault();LANG=LANG==='en'?'es':'en';try{localStorage.setItem('lang',LANG)}catch(x){}homeList();const id=location.hash.replace(/^#\/?/,'');if(id){const y=window.scrollY;menu(id);document.getElementById('main').innerHTML=pagina(id);subs(id);window.scrollTo(0,y)}});
+document.addEventListener('click',e=>{const a=e.target.closest('a.lang');if(!a)return;e.preventDefault();LANG=LANG==='en'?'es':'en';try{localStorage.setItem('lang',LANG)}catch(x){}homeList();const id=location.hash.replace(/^#\/?/,'');if(id){const y=window.scrollY;menu(id);const m=document.getElementById('main');const oF=m.querySelector('.fichas');if(oF){const t=document.createElement('div');t.innerHTML=pagina(id);const nF=t.querySelector('.fichas');if(nF){[...m.children].forEach(k=>{if(k!==oF)k.remove()});let antes=true;[...t.children].forEach(k=>{if(k===nF){antes=false;return}antes?m.insertBefore(k,oF):m.appendChild(k)})}else{m.innerHTML=pagina(id);fitFichas();loadFichas()}}else{m.innerHTML=pagina(id);fitFichas();loadFichas()}subs(id);window.scrollTo(0,y)}});
 function menu(cur){
   let h='<a class="logo" href="#/">ARKHEÎON</a><ul>';
   P.forEach(p=>{
@@ -97,6 +97,6 @@ function fitFichas(){document.querySelectorAll('.fw').forEach(w=>{if(!w.dataset.
 addEventListener('resize',fitFichas);
 let FQ=[],FB=false;
 function nextFicha(){if(FB)return;const i=FQ.shift();if(!i)return;if(!i.isConnected||i.getAttribute('src')){nextFicha();return}FB=true;let d=false;const done=()=>{if(d)return;d=true;FB=false;setTimeout(nextFicha,60)};i.addEventListener('load',done,{once:true});i.addEventListener('error',done,{once:true});setTimeout(done,7000);i.src=i.dataset.src}
-function loadFichas(){const ifs=[...document.querySelectorAll('iframe.fh')];if(!ifs.length)return;FQ=ifs.slice();const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!e.target.getAttribute('src')){FQ=FQ.filter(x=>x!==e.target);FQ.unshift(e.target)}})},{rootMargin:'400px'});ifs.forEach(i=>io.observe(i));nextFicha()}
+function loadFichas(){const ifs=[...document.querySelectorAll('iframe.fh')];if(!ifs.length)return;FQ=[];FB=false;const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!e.target.getAttribute('src')){FQ=FQ.filter(x=>x!==e.target);FQ.unshift(e.target);nextFicha()}})},{rootMargin:'700px'});ifs.forEach(i=>io.observe(i))}
 addEventListener('hashchange',ruta);ruta();
 </script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a090bb5a6f134f19b699f2cb81fda8af"}'></script><!-- End Cloudflare Web Analytics --></body></html>
